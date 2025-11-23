@@ -1,0 +1,20 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+input, select {
+  padding: 8px;
+  margin: 5px 0;
+  width: 260px;
+}
+
+button {
+  padding: 8px 14px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+form {
+  margin-bottom: 15px;
+}

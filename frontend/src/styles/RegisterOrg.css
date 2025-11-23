@@ -1,0 +1,144 @@
+/* RegisterOrg.css — matches the style of login.css (modern, simple, dynamic colors) */
+
+:root {
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --accent: #4f46e5;
+  --accent2: #06b6d4;
+  --danger: #ef4444;
+  --glass: rgba(255,255,255,0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card-bg: #0f172a;
+    --muted: #9aa4b2;
+    --glass: rgba(15,23,42,0.7);
+  }
+}
+
+/* page root */
+.reg-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  position: relative;
+  overflow: hidden;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* card */
+.reg-card {
+  width: 420px;
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+  border: 1px solid rgba(16,24,40,0.04);
+  backdrop-filter: blur(6px);
+  position: relative;
+  z-index: 2;
+}
+
+/* header/intro */
+.reg-card h2 { margin: 0; font-size: 18px; }
+.reg-muted { margin: 6px 0 16px; font-size: 13px; color: var(--muted); }
+
+/* fields */
+.reg-field { margin-bottom: 12px; display:block; }
+.reg-label { display:block; font-size: 13px; margin-bottom: 6px; color: #111827; font-weight:600; }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15,23,42,0.06);
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  transition: box-shadow .15s ease, border-color .15s ease, transform .08s ease;
+  color: inherit;
+  box-sizing: border-box;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+input:focus,
+textarea:focus {
+  box-shadow: 0 6px 18px rgba(79,70,229,0.09);
+  border-color: rgba(79,70,229,0.35);
+  transform: translateY(-1px);
+}
+
+/* label row small helpers */
+.label-row { display:flex; justify-content:space-between; align-items:center; }
+.muted-small { color:var(--muted); font-size:12px; }
+
+/* actions */
+.reg-actions { display:flex; justify-content:flex-end; margin-top:10px; }
+
+.btn-primary {
+  width: auto;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+
+  color: #0f172a !important;
+
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled { opacity:0.6; cursor:not-allowed; filter:grayscale(.1); }
+
+/* error */
+.reg-error { color: var(--danger); font-size: 13px; margin-top: 6px; }
+.reg-error.general { margin-top: 12px; text-align: center; }
+
+/* spinner (same as login) */
+.spinner {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: rgba(255,255,255,0.95);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* decorative background shapes (non-interactive) */
+.bg-shape,
+.bg-shape-left,
+.bg-shape-right {
+  position: absolute;
+  z-index: 1;
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.bg-shape-left { left: -40px; top: -20px; }
+.bg-shape-right { right: -40px; bottom: -20px; }
+
+/* small helper classes to match other parts */
+.row { display:flex; gap:8px; align-items:center; }
+.row.between { justify-content: space-between; }
+
+/* responsive */
+@media (max-width: 480px) {
+  .reg-card { width: 92%; padding: 16px; }
+  .reg-root { padding: 20px; }
+}
